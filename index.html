@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧶 SweaterBro 毛衣小助手 — World's TACKIEST Personal Assistant!!1!</title>
+<style>
+  /* ============================================================
+     SweaterBro — proudly tacky. Every design crime is intentional.
+     Comic Sans, blinking lights, marquee, red/green, starbursts.
+     ============================================================ */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 10px 60px;
+    font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive, sans-serif;
+    color: #fff8dc;
+    background:
+      repeating-linear-gradient(45deg, #7a0c0c 0 28px, #8f1010 28px 56px),
+      #7a0c0c;
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  /* falling snow, pure CSS dots */
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      radial-gradient(3px 3px at 20px 30px, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 130px 90px, #fff 50%, transparent 51%),
+      radial-gradient(4px 4px at 70px 160px, #ffe 50%, transparent 51%),
+      radial-gradient(2px 2px at 210px 40px, #fff 50%, transparent 51%);
+    background-size: 260px 220px;
+    animation: snowfall 9s linear infinite; opacity: .8; }
+  @keyframes snowfall { from { background-position: 0 -220px; } to { background-position: 60px 220px; } }
+
+  .lights { display: flex; justify-content: space-between; max-width: 980px; margin: 0 auto 6px; padding: 0 4px; }
+  .bulb { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #222;
+    animation: blink .7s steps(2, start) infinite; box-shadow: 0 0 14px 4px currentColor; }
+  .bulb:nth-child(4n+1){ background:#ff2a2a; color:#ff2a2a; }
+  .bulb:nth-child(4n+2){ background:#ffe600; color:#ffe600; animation-delay:.18s; }
+  .bulb:nth-child(4n+3){ background:#22ff66; color:#22ff66; animation-delay:.36s; }
+  .bulb:nth-child(4n+4){ background:#33ccff; color:#33ccff; animation-delay:.54s; }
+  @keyframes blink { 50% { opacity: .15; box-shadow: none; } }
+
+  .wrap { position: relative; z-index: 2; max-width: 980px; margin: 0 auto;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 6px, transparent 6px 12px),
+      linear-gradient(#0b5d1e, #084d18);
+    border: 8px dashed #ffd700; outline: 6px dotted #ff2a2a; outline-offset: 6px;
+    border-radius: 26px; padding: 22px 20px 30px;
+    box-shadow: 0 0 0 4px #fff, 0 18px 50px rgba(0,0,0,.6); }
+
+  h1 { margin: 4px 0 2px; text-align: center; font-size: clamp(34px, 7vw, 62px); line-height: 1.05;
+    color: #ffe600; text-shadow: 3px 3px 0 #c00, 6px 6px 0 #063, 0 0 22px #ff0;
+    transform: rotate(-1.2deg); letter-spacing: 1px; }
+  .sub { text-align: center; font-size: clamp(15px,3vw,21px); color: #fff; margin: 6px 0 4px;
+    text-shadow: 2px 2px 0 #900; }
+  .marquee { overflow: hidden; white-space: nowrap; background: #c00; color: #ffe600;
+    border: 4px ridge #ffd700; border-radius: 12px; padding: 6px 0; font-weight: bold; font-size: 18px; }
+  .marquee span { display: inline-block; padding-left: 100%; animation: scroll 16s linear infinite; }
+  @keyframes scroll { to { transform: translateX(-100%); } }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 20px; }
+  .card { position: relative; background: #fff8dc; color: #40260a; border: 5px groove #c0392b;
+    border-radius: 18px; padding: 16px 16px 18px; box-shadow: 6px 6px 0 rgba(0,0,0,.35); }
+  .card:nth-child(odd){ transform: rotate(-.6deg); } .card:nth-child(even){ transform: rotate(.6deg); }
+  .card h2 { margin: 0 0 10px; font-size: 24px; color: #b3001b; text-shadow: 1px 1px 0 #ffd700; }
+  .badge { position: absolute; top: -14px; right: -8px; background: #ffe600; color: #c00; font-weight: bold;
+    padding: 8px 10px; border-radius: 50%; border: 3px dashed #c00; transform: rotate(14deg);
+    font-size: 13px; text-align: center; line-height: 1.1; animation: wiggle 1.6s ease-in-out infinite; }
+  @keyframes wiggle { 0%,100%{transform:rotate(10deg) scale(1)} 50%{transform:rotate(18deg) scale(1.12)} }
+
+  input[type=text], input[type=datetime-local], select {
+    font-family: inherit; font-size: 16px; padding: 9px 10px; width: 100%;
+    border: 3px inset #999; border-radius: 10px; background: #fff; color: #222; }
+  button { font-family: inherit; font-weight: bold; cursor: pointer; border-radius: 12px;
+    border: 3px outset #ffd700; padding: 9px 14px; font-size: 16px; color: #fff;
+    background: linear-gradient(#ff4d4d, #b3001b); text-shadow: 1px 1px 0 #600;
+    box-shadow: 3px 3px 0 rgba(0,0,0,.35); }
+  button:hover { filter: brightness(1.15); transform: translateY(-1px) rotate(-.5deg); }
+  button:active { border-style: inset; transform: translateY(1px); }
+  button.green { background: linear-gradient(#2ecc71, #0b7a33); }
+  button.gold { background: linear-gradient(#ffd700, #e67e22); color: #5c2e00; text-shadow: none; }
+  .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; } .row > * { flex: 1 1 auto; min-width: 0; } .row button { flex: 1 1 auto; }
+
+  ul.todos { list-style: none; margin: 12px 0 0; padding: 0; }
+  ul.todos li { display: flex; align-items: center; gap: 9px; background: #fff; border: 2px dashed #0b7a33;
+    border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-size: 16px; }
+  ul.todos li.done span { text-decoration: line-through wavy #c00 2px; opacity: .55; }
+  ul.todos input[type=checkbox] { width: 22px; height: 22px; accent-color: #c00; flex: 0 0 auto; }
+  ul.todos span { flex: 1; word-break: break-word; }
+  .del { padding: 3px 9px; font-size: 14px; }
+  .empty { text-align: center; opacity: .75; padding: 10px 0 2px; }
+
+  .big { font-size: 34px; font-weight: bold; text-align: center; color: #0b5d1e;
+    text-shadow: 2px 2px 0 #ffd700; margin: 8px 0; font-variant-numeric: tabular-nums; }
+  .out { background: #fff; border: 3px dotted #b3001b; border-radius: 12px; padding: 12px;
+    min-height: 74px; font-size: 17px; line-height: 1.5; margin-top: 10px; }
+  .out .lvl { font-size: 26px; font-weight: bold; color: #b3001b; }
+  .small { font-size: 13px; opacity: .8; margin-top: 8px; }
+  .gh-head { display: flex; align-items: center; gap: 12px; }
+  .gh-avatar { width: 64px; height: 64px; border-radius: 50%; border: 4px dashed #b3001b;
+    outline: 3px dotted #0b7a33; outline-offset: 2px; background: #fff; flex: 0 0 auto; }
+  .gh-name { font-size: 22px; font-weight: bold; color: #0b5d1e; word-break: break-all; }
+  .gh-name a { color: #b3001b; }
+  .gh-stats { font-size: 15px; }
+  ul.gh-repos { list-style: none; margin: 12px 0 0; padding: 0; }
+  ul.gh-repos li { background: #fff; border: 2px dashed #0b7a33; border-radius: 10px;
+    padding: 8px 10px; margin-bottom: 8px; font-size: 15px; }
+  ul.gh-repos a { color: #b3001b; font-weight: bold; word-break: break-all; }
+  .gh-meta { display: block; font-size: 13px; opacity: .85; margin-top: 2px; }
+  footer { text-align: center; margin-top: 22px; font-size: 15px; color: #ffe9a8; text-shadow: 1px 1px 0 #600; }
+  .spin { display: inline-block; animation: spin 3.5s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .bounce { display: inline-block; animation: bounce 1s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<div class="lights" id="lightsTop" aria-hidden="true"></div>
+
+<main class="wrap">
+  <h1>🧶 SweaterBro<br>毛衣小助手 🎄</h1>
+  <p class="sub">The world's <u>TACKIEST</u> personal assistant — knitted by grandma, powered by a Sprite!!1!</p>
+  <div class="marquee" aria-hidden="true"><span>★★★ WELCOME TO SWEATERBRO ★★★ NOW WITH 300% MORE BLINKING LIGHTS ★★★ YOUR TODO LIST HAS NEVER LOOKED THIS UGLY ★★★ UGLIEST SWEATER AWARD OR BUST ★★★</span></div>
+
+  <div class="row" style="margin-top:14px">
+    <button class="gold" id="bellBtn" type="button">🔔 Jingle Bells (sound ON/OFF)</button>
+    <button class="green" id="partyBtn" type="button">🎉 PARTY MODE</button>
+  </div>
+  <p class="small" style="color:#ffe9a8;text-align:center" id="clockLine">Loading grandma's clock…</p>
+
+  <section class="grid">
+    <!-- TODO -->
+    <article class="card">
+      <div class="badge">100%<br>REAL!</div>
+      <h2>✅ To-Do Sock 🧦</h2>
+      <form id="todoForm">
+        <input type="text" id="todoInput" maxlength="120" placeholder="e.g. Buy eggnog, knit regrets…" autocomplete="off">
+        <div class="row"><button type="submit">➕ Stuff it in the sock</button></div>
+      </form>
+      <ul class="todos" id="todoList"></ul>
+      <p class="empty" id="todoEmpty">Sock is empty. Suspiciously productive of you. 🎅</p>
+      <p class="small" id="todoStats"></p>
+    </article>
+
+    <!-- COUNTDOWN REMINDER -->
+    <article class="card">
+      <h2>⏰ Reminder Reindeer 🦌</h2>
+      <input type="text" id="remindLabel" maxlength="60" placeholder="Remind me about… (e.g. Hack-mas deadline!)">
+      <div class="row"><input type="datetime-local" id="remindWhen"></div>
+      <div class="row">
+        <button id="remindBtn" type="button">🦌 Start countdown</button>
+        <button class="green" id="remindClear" type="button">Clear</button>
+      </div>
+      <div class="big" id="countdown">--:--:--</div>
+      <p class="small" id="countdownNote">Pick a time, SweaterBro will stare at it for you. Saved in your browser.</p>
+    </article>
+
+    <!-- FORTUNE -->
+    <article class="card">
+      <div class="badge">VERY<br>LUCKY!</div>
+      <h2>🔮 Tacky Fortune 黄历抽签</h2>
+      <button id="fortuneBtn" type="button" style="width:100%">🎋 Shake the fortune stick</button>
+      <div class="out" id="fortuneOut">Your destiny awaits. It is wearing a sweater. 🧶</div>
+    </article>
+
+    <!-- GITHUB (live via Sprites connector) -->
+    <article class="card">
+      <div class="badge">LIVE<br>DATA!</div>
+      <h2>🐙 GitHub Sweater Rack</h2>
+      <div class="gh-head">
+        <img class="gh-avatar" id="ghAvatar" alt="GitHub avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='46' font-size='44'%3E🧶%3C/text%3E%3C/svg%3E">
+        <div>
+          <div class="gh-name" id="ghName">Knitting… 🧶</div>
+          <div class="gh-stats" id="ghStats">Asking GitHub through the Sprites connector…</div>
+        </div>
+      </div>
+      <ul class="gh-repos" id="ghRepos"></ul>
+      <div class="out" id="ghError" style="display:none"></div>
+      <div class="row"><button class="green" id="ghBtn" type="button">🐙 Re-knit (refresh)</button></div>
+      <p class="small">Live via the GitHub <b>Sprites connector</b> (OAuth — the token never enters this Sprite). Public repos only; grandma respects privacy. 👵</p>
+    </article>
+
+    <!-- BLESSING GENERATOR -->
+    <article class="card">
+      <h2>💌 Tacky Blessing Machine</h2>
+      <input type="text" id="blessName" maxlength="40" placeholder="Who is the lucky victim? (name)">
+      <div class="row">
+        <select id="blessStyle">
+          <option value="classic">Classic grandma</option>
+          <option value="boss">For the boss (risky)</option>
+          <option value="crush">For a crush (riskier)</option>
+        </select>
+      </div>
+      <div class="row">
+        <button id="blessBtn" type="button">✨ Generate blessing</button>
+        <button class="gold" id="blessCopy" type="button">📋 Copy</button>
+      </div>
+      <div class="out" id="blessOut">Press the button. Regret nothing.</div>
+    </article>
+
+    <!-- MOOD / QUICK NOTE -->
+    <article class="card">
+      <h2>📝 Fridge Note</h2>
+      <input type="text" id="noteInput" maxlength="200" placeholder="Stick a note on the fridge…">
+      <div class="row"><button class="green" id="noteBtn" type="button">🧲 Stick it</button></div>
+      <div class="out" id="noteOut" style="background:#fff59d;transform:rotate(-1deg)">No note yet. The fridge is naked.</div>
+      <p class="small">Auto-saved locally. Grandma reads everything.</p>
+    </article>
+  </section>
+
+  <footer>
+    <span class="spin">❄️</span> Knitted with love &amp; questionable taste on a Fly.io Sprite <span class="bounce">🎄</span><br>
+    SweaterBro™ — if it ain't tacky, it ain't done. <span class="spin">⭐</span>
+  </footer>
+</main>
+<div class="lights" id="lightsBottom" aria-hidden="true" style="margin-top:8px"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   SweaterBro — tacky on purpose, functional on purpose.
+   All state lives in localStorage; no account, no tracking.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   CONNECTOR (live): GitHub via the Sprites connector.
+   Hack-mas requires the agent to run on a Fly.io Sprite and use at
+   least one Sprites connector. Ours is GitHub (OAuth): the connector
+   gateway holds the token — it never enters this Sprite. The browser
+   only talks to our own server.js (/api/github), which calls the
+   gateway server-side and returns PUBLIC profile data only.
+   --------------------------------------------------------------------- */
+const CONNECTOR = {
+  async fetchGitHub() {
+    const r = await fetch("/api/github");
+    if (!r.ok) throw new Error("connector HTTP " + r.status);
+    return r.json(); // { user: {...}, repos: [public repos only] }
+  }
+};
+
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("sweaterbro:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("sweaterbro:" + k, JSON.stringify(v)); } catch {} }
+};
+
+/* ---------- blinking light strings ---------- */
+for (const id of ["lightsTop", "lightsBottom"]) {
+  const el = $(id);
+  for (let i = 0; i < 28; i++) { const b = document.createElement("div"); b.className = "bulb"; el.appendChild(b); }
+}
+
+/* ---------- clock ---------- */
+function tickClock() {
+  const now = new Date();
+  $("clockLine").textContent = "🕰️ Grandma's clock: " + now.toLocaleString() +
+    " · Hack-mas deadline: Jan 1, 2027 00:00 PST";
+}
+tickClock(); setInterval(tickClock, 1000);
+
+/* ---------- WebAudio jingle bells (synthesized, no audio files) ---------- */
+let audioCtx = null, bellTimer = null;
+function bell(freq, when, dur) {
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(0.22, when + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+  o.connect(g).connect(audioCtx.destination); o.start(when); o.stop(when + dur + 0.05);
+}
+function jingleOnce() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const t = audioCtx.currentTime, notes = [1318.5, 1318.5, 1318.5, 1318.5, 1318.5, 1318.5, 1318.5, 1568, 1046.5, 1174.7, 1318.5];
+  notes.forEach((n, i) => bell(n, t + i * 0.22, 0.5));
+}
+$("bellBtn").addEventListener("click", () => {
+  if (bellTimer) { clearInterval(bellTimer); bellTimer = null; $("bellBtn").textContent = "🔔 Jingle Bells (sound ON/OFF)"; }
+  else { jingleOnce(); bellTimer = setInterval(jingleOnce, 4200); $("bellBtn").textContent = "🔕 Stop the bells!!"; }
+});
+$("partyBtn").addEventListener("click", () => {
+  document.body.style.filter = document.body.style.filter ? "" : "hue-rotate(90deg) saturate(2)";
+  jingleOnce();
+});
+
+/* ---------- TODO (add / check / delete / persist) ---------- */
+let todos = store.get("todos", [
+  { text: "Wear the ugliest sweater I own", done: false },
+  { text: "Submit SweaterBro before Jan 1 PST", done: false }
+]);
+function renderTodos() {
+  const ul = $("todoList"); ul.innerHTML = "";
+  todos.forEach((t, i) => {
+    const li = document.createElement("li"); if (t.done) li.className = "done";
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = t.done;
+    cb.setAttribute("aria-label", "Mark done");
+    cb.addEventListener("change", () => { t.done = cb.checked; store.set("todos", todos); renderTodos(); if (cb.checked) jingleOnce(); });
+    const span = document.createElement("span"); span.textContent = (t.done ? "🎄 " : "🧦 ") + t.text;
+    const del = document.createElement("button"); del.className = "del"; del.type = "button"; del.textContent = "✖";
+    del.setAttribute("aria-label", "Delete");
+    del.addEventListener("click", () => { todos.splice(i, 1); store.set("todos", todos); renderTodos(); });
+    li.append(cb, span, del); ul.appendChild(li);
+  });
+  $("todoEmpty").style.display = todos.length ? "none" : "block";
+  const done = todos.filter(t => t.done).length;
+  $("todoStats").textContent = todos.length
+    ? done + " / " + todos.length + " done — " + (done === todos.length ? "ALL DONE! Grandma is proud. 🏆" : "keep knitting!")
+    : "";
+}
+$("todoForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = $("todoInput").value.trim(); if (!v) return;
+  todos.unshift({ text: v, done: false }); store.set("todos", todos);
+  $("todoInput").value = ""; renderTodos();
+});
+renderTodos();
+
+/* ---------- COUNTDOWN REMINDER (persisted) ---------- */
+let reminder = store.get("reminder", null); // {label, at}
+function fmtLeft(ms) {
+  if (ms <= 0) return "00:00:00";
+  const s = Math.floor(ms / 1000), d = Math.floor(s / 86400);
+  const h = String(Math.floor(s % 86400 / 3600)).padStart(2, "0");
+  const m = String(Math.floor(s % 3600 / 60)).padStart(2, "0");
+  const sec = String(s % 60).padStart(2, "0");
+  return (d ? d + "d " : "") + h + ":" + m + ":" + sec;
+}
+function renderCountdown() {
+  if (!reminder) { $("countdown").textContent = "--:--:--"; return; }
+  const left = reminder.at - Date.now();
+  $("countdown").textContent = fmtLeft(left);
+  $("countdownNote").textContent = left > 0
+    ? "🦌 Counting down to: " + reminder.label + " (" + new Date(reminder.at).toLocaleString() + ")"
+    : "🎉 TIME'S UP: " + reminder.label + " — go go go!!";
+  if (left <= 0 && !reminder.rang) { reminder.rang = true; store.set("reminder", reminder); jingleOnce(); }
+}
+$("remindBtn").addEventListener("click", () => {
+  const when = $("remindWhen").value;
+  if (!when) { $("countdownNote").textContent = "⚠️ Pick a date & time first, sweetie."; return; }
+  reminder = { label: $("remindLabel").value.trim() || "the thing", at: new Date(when).getTime(), rang: false };
+  store.set("reminder", reminder); renderCountdown();
+});
+$("remindClear").addEventListener("click", () => {
+  reminder = null; store.set("reminder", null);
+  $("countdownNote").textContent = "Cleared. The reindeer is on break. 🦌💤"; renderCountdown();
+});
+if (reminder) { $("remindLabel").value = reminder.label; }
+renderCountdown(); setInterval(renderCountdown, 1000);
+
+/* ---------- FORTUNE / 黄历抽签 ---------- */
+const FORTUNES = [
+  ["上上签 SUPER LUCKY", "宜：穿毛衣、提交作品、吃饺子。忌：谦虚。", "Today your sweater is a magnet for prize money."],
+  ["上签 LUCKY", "宜：写代码、喝热可可。忌：改需求。", "A connector will appear when you least expect it."],
+  ["中签 OKAY-ISH", "宜：摸鱼五分钟、再摸五分钟。忌：摸一整天。", "Your code works. Nobody knows why. Ship it."],
+  ["中签 OKAY-ISH", "宜：备份、存档、截图。忌：周五部署。", "Grandma approves of your life choices today."],
+  ["下签 MEH", "宜：早睡、喝水。忌：开新坑。", "The blinking lights blink for you, but dimly."],
+  ["下下签 TACKY LUCK", "宜：把失败做成特色。忌：假装优雅。", "So ugly it's beautiful. The judges weep. 🏆"],
+  ["上上签 SUPER LUCKY", "宜：抽奖、表白、发布。忌：犹豫。", "Eggnog flows toward you like a river of destiny."],
+  ["中签 OKAY-ISH", "宜：整理待办清单。忌：新增待办清单。", "Your todo sock grows heavier. So does your power."]
+];
+$("fortuneBtn").addEventListener("click", () => {
+  const f = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+  $("fortuneOut").innerHTML = "";
+  const lvl = document.createElement("div"); lvl.className = "lvl"; lvl.textContent = "🎋 " + f[0];
+  const a = document.createElement("div"); a.textContent = f[1];
+  const b = document.createElement("div"); b.textContent = "🔮 " + f[2];
+  $("fortuneOut").append(lvl, a, b);
+  jingleOnce();
+});
+
+/* ---------- GITHUB (live via Sprites connector) ---------- */
+function ghLink(url, text) {
+  const a = document.createElement("a");
+  a.textContent = text;
+  if (typeof url === "string" && url.startsWith("https://github.com/")) {
+    a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  }
+  return a;
+}
+async function loadGitHub() {
+  $("ghError").style.display = "none";
+  $("ghStats").textContent = "Asking GitHub through the Sprites connector… 🐙";
+  try {
+    const data = await CONNECTOR.fetchGitHub();
+    const u = data.user || {};
+    if (u.avatar_url) $("ghAvatar").src = u.avatar_url;
+    $("ghName").innerHTML = "";
+    $("ghName").append("🧶 ", ghLink(u.html_url, "@" + (u.login || "???")));
+    $("ghStats").textContent = "📦 " + (u.public_repos ?? "?") + " public repos · 👥 " +
+      (u.followers ?? "?") + " followers · 100% tacky";
+    const ul = $("ghRepos"); ul.innerHTML = "";
+    (data.repos || []).forEach((r) => {
+      const li = document.createElement("li");
+      li.append("🎄 ", ghLink(r.html_url, r.name));
+      const meta = document.createElement("span"); meta.className = "gh-meta";
+      meta.textContent = "⭐ " + (r.stargazers_count ?? 0) +
+        (r.language ? " · 🧵 " + r.language : "") +
+        (r.updated_at ? " · 🕰️ updated " + new Date(r.updated_at).toLocaleDateString() : "");
+      li.appendChild(meta);
+      ul.appendChild(li);
+    });
+    if (!ul.children.length) {
+      const li = document.createElement("li");
+      li.textContent = "No public repos yet. The rack is empty, the sweater is not. 🧦";
+      ul.appendChild(li);
+    }
+  } catch (e) {
+    $("ghName").textContent = "🧶 @grandma-offline";
+    $("ghStats").textContent = "📦 ? public repos · 👥 ? followers";
+    $("ghRepos").innerHTML = "";
+    $("ghError").style.display = "block";
+    $("ghError").textContent = "👵 哎呀，GitHub 的毛线团滚到沙发底下啦！连接器暂时联系不上，先穿好毛衣，稍后再点「Re-knit」试试。(Grandma lost the yarn ball — connector unreachable, try refresh.)";
+  }
+}
+$("ghBtn").addEventListener("click", loadGitHub);
+loadGitHub();
+
+/* ---------- BLESSING GENERATOR ---------- */
+const BLESS = {
+  classic: [
+    n => "🎄 Dear " + n + ", may your sweater be ugly, your cocoa be hot, and your Wi-Fi never drop during a demo. Merry everything!!",
+    n => "🧶 " + n + ", grandma knitted you this blessing. It doesn't fit. Wear it anyway. That's love.",
+    n => "⭐ " + n + ", may your bugs be few, your eggnog be many, and your blinking lights blink forever."
+  ],
+  boss: [
+    n => "🎅 Dear " + n + ", wishing you a Q1 as bright as my sweater's blinking lights (they never turn off, like our synergy).",
+    n => "📈 " + n + ", may your KPIs rise like a reindeer and your meetings end early like a miracle."
+  ],
+  crush: [
+    n => "💘 " + n + ", you're the star on top of my tree. Also the tree is tacky. The compliment stands.",
+    n => "🧦 " + n + ", I hung a stocking for you. It's filled with feelings. And candy. Mostly candy."
+  ]
+};
+$("blessBtn").addEventListener("click", () => {
+  const name = $("blessName").value.trim() || "friend";
+  const pool = BLESS[$("blessStyle").value] || BLESS.classic;
+  $("blessOut").textContent = pool[Math.floor(Math.random() * pool.length)](name);
+});
+$("blessCopy").addEventListener("click", async () => {
+  const text = $("blessOut").textContent;
+  try { await navigator.clipboard.writeText(text); $("blessCopy").textContent = "✅ Copied!"; }
+  catch { $("blessCopy").textContent = "⚠️ Copy failed"; }
+  setTimeout(() => $("blessCopy").textContent = "📋 Copy", 1600);
+});
+
+/* ---------- FRIDGE NOTE (persisted) ---------- */
+const savedNote = store.get("note", "");
+if (savedNote) { $("noteOut").textContent = "🧲 " + savedNote; $("noteInput").value = savedNote; }
+$("noteBtn").addEventListener("click", () => {
+  const v = $("noteInput").value.trim();
+  store.set("note", v);
+  $("noteOut").textContent = v ? "🧲 " + v : "No note yet. The fridge is naked.";
+});
+</script>
+</body>
+</html>
